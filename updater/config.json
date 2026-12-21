@@ -25,8 +25,13 @@
       "id": "sakaihigashi",
       "name": "Louwe 堺東",
       "hpb_store_id": "H000632976",
-      "probe_coupon_id": "",
-      "staff": {}
+      "probe_coupon_id": "CP00000011322979",
+      "staff": {
+        "T001125441": {"id": "hori", "name": "堀 一樹"},
+        "T000835271": {"id": "yuuka", "name": "YUUKA"},
+        "T000963460": {"id": "chinatsu", "name": "チナツ"},
+        "T000837853": {"id": "hikaru", "name": "HIKARU"}
+      }
     }
   ]
 }
