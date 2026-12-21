@@ -1,0 +1,354 @@
+{
+ "updated_at": "2026-12-21T10:50:37+09:00",
+ "source": "HOT PEPPER Beauty",
+ "slot_minutes": 30,
+ "dates": [
+  "2026-12-21",
+  "2026-12-22",
+  "2026-12-23",
+  "2026-12-24",
+  "2026-12-25",
+  "2026-12-26",
+  "2026-12-27",
+  "2026-12-28",
+  "2026-12-29",
+  "2026-12-30",
+  "2026-12-31",
+  "2027-01-01",
+  "2027-01-02",
+  "2027-01-03"
+ ],
+ "menus": [
+  {
+   "label": "カット",
+   "minutes": 60
+  },
+  {
+   "label": "カラーのみ",
+   "minutes": 90
+  },
+  {
+   "label": "カット＋カラー",
+   "minutes": 120
+  },
+  {
+   "label": "カット＋パーマ",
+   "minutes": 150
+  },
+  {
+   "label": "縮毛矯正",
+   "minutes": 180
+  }
+ ],
+ "stores": [
+  {
+   "id": "fuse",
+   "name": "eimee 布施",
+   "booking_url": "https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000516728",
+   "closed_dates": [],
+   "staff": []
+  },
+  {
+   "id": "sakaihigashi",
+   "name": "Louwe 堺東",
+   "booking_url": "https://beauty.hotpepper.jp/CSP/bt/reserve/?storeId=H000632976",
+   "closed_dates": [],
+   "staff": [
+    {
+     "id": "T000835271",
+     "hpb_stylist_id": "T000835271",
+     "name": "YUUKA 堺東",
+     "role": "",
+     "booking_url": "https://beauty.hotpepper.jp/slnH000632976/stylist/T000835271/",
+     "days": {
+      "2026-12-21": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-22": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-23": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-24": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-25": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-26": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-27": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-28": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-29": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-30": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-31": {
+       "off": false,
+       "free": []
+      },
+      "2027-01-01": {
+       "off": false,
+       "free": []
+      },
+      "2027-01-02": {
+       "off": false,
+       "free": []
+      },
+      "2027-01-03": {
+       "off": false,
+       "free": []
+      }
+     }
+    },
+    {
+     "id": "T001125441",
+     "hpb_stylist_id": "T001125441",
+     "name": "堀 一樹",
+     "role": "",
+     "booking_url": "https://beauty.hotpepper.jp/slnH000632976/stylist/T001125441/",
+     "days": {
+      "2026-12-21": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-22": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-23": {
+       "off": false,
+       "free": [
+        [
+         "16:00",
+         "18:00"
+        ]
+       ]
+      },
+      "2026-12-24": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-25": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-26": {
+       "off": false,
+       "free": [
+        [
+         "09:00",
+         "10:30"
+        ],
+        [
+         "14:00",
+         "16:00"
+        ]
+       ]
+      },
+      "2026-12-27": {
+       "off": false,
+       "free": [
+        [
+         "14:00",
+         "19:00"
+        ]
+       ]
+      },
+      "2026-12-28": {
+       "off": false,
+       "free": [
+        [
+         "09:00",
+         "19:00"
+        ]
+       ]
+      },
+      "2026-12-29": {
+       "off": false,
+       "free": [
+        [
+         "14:00",
+         "19:00"
+        ]
+       ]
+      },
+      "2026-12-30": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-31": {
+       "off": false,
+       "free": []
+      },
+      "2027-01-01": {
+       "off": false,
+       "free": []
+      },
+      "2027-01-02": {
+       "off": false,
+       "free": []
+      },
+      "2027-01-03": {
+       "off": false,
+       "free": []
+      }
+     }
+    },
+    {
+     "id": "T000963460",
+     "hpb_stylist_id": "T000963460",
+     "name": "チナツ 堺東",
+     "role": "",
+     "booking_url": "https://beauty.hotpepper.jp/slnH000632976/stylist/T000963460/",
+     "days": {
+      "2026-12-21": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-22": {
+       "off": false,
+       "free": [
+        [
+         "15:30",
+         "17:00"
+        ]
+       ]
+      },
+      "2026-12-23": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-24": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-25": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-26": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-27": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-28": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-29": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-30": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-31": {
+       "off": false,
+       "free": []
+      },
+      "2027-01-01": {
+       "off": false,
+       "free": []
+      },
+      "2027-01-02": {
+       "off": false,
+       "free": []
+      },
+      "2027-01-03": {
+       "off": false,
+       "free": []
+      }
+     }
+    },
+    {
+     "id": "T000837853",
+     "hpb_stylist_id": "T000837853",
+     "name": "HIKARU 堺東",
+     "role": "",
+     "booking_url": "https://beauty.hotpepper.jp/slnH000632976/stylist/T000837853/",
+     "days": {
+      "2026-12-21": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-22": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-23": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-24": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-25": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-26": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-27": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-28": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-29": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-30": {
+       "off": false,
+       "free": []
+      },
+      "2026-12-31": {
+       "off": false,
+       "free": []
+      },
+      "2027-01-01": {
+       "off": false,
+       "free": []
+      },
+      "2027-01-02": {
+       "off": false,
+       "free": []
+      },
+      "2027-01-03": {
+       "off": false,
+       "free": []
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
