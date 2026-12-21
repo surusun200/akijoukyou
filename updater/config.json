@@ -1,0 +1,32 @@
+{
+  "days_ahead": 14,
+  "slot_minutes": 30,
+  "menus": [
+    {"label": "カット", "minutes": 60},
+    {"label": "カラーのみ", "minutes": 90},
+    {"label": "カット＋カラー", "minutes": 120},
+    {"label": "カット＋パーマ", "minutes": 150},
+    {"label": "縮毛矯正", "minutes": 180}
+  ],
+  "stores": [
+    {
+      "id": "fuse",
+      "name": "eimee 布施",
+      "hpb_store_id": "H000516728",
+      "probe_coupon_id": "CP00000007752563",
+      "staff": {
+        "T000765729": {"id": "kawasaki"},
+        "T001120159": {"id": "inoue"},
+        "T001005415": {"id": "chihiro"},
+        "T000673305": {"id": "matsui"}
+      }
+    },
+    {
+      "id": "sakaihigashi",
+      "name": "Louwe 堺東",
+      "hpb_store_id": "H000632976",
+      "probe_coupon_id": "",
+      "staff": {}
+    }
+  ]
+}
