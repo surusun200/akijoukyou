@@ -30,10 +30,10 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 WAIT = 3  # 1リクエストごとの待ち時間（秒）。相手サイトに負荷をかけないため
 
-RE_STYLIST = re.compile(r'reserve/schedule\?storeId=H\d+&(?:amp;)?stylistId=(T\d+)"[^>]*>(.*?)</a>', re.S)
-RE_SLOT = re.compile(r'rsvRequestDate1=(\d{8})&(?:amp;)?rsvRequestTime1=(\d{4})')
-RE_COUPON = re.compile(r'afterCoupon\?storeId=H\d+&(?:amp;)?couponId=(CP\d+)&(?:amp;)?addMenu=0')
-RE_DUR = re.compile(r'施術時間合計（目安）：\s*(?:(\d+)時間)?\s*(?:(\d+)分)?')
+RE_STYLIST = re.compile(r'<a\b[^>]*?stylistId=(T\d+)[^>]*>(.*?)</a>', re.S)
+RE_SLOT = re.compile(r'rsvRequestDate1=(\d{8})(?:&amp;|&)rsvRequestTime1=(\d{4})')
+RE_COUPON = re.compile(r'afterCoupon\?[^"\'<>]*?couponId=(CP\d+)')
+RE_DUR = re.compile(r'施術時間合計[^0-9]{0,20}?(?:(\d+)\s*時間)?\s*(?:(\d+)\s*分)')
 RE_TAG = re.compile(r"<[^>]+>")
 
 
@@ -41,11 +41,15 @@ class HPB:
     def __init__(self):
         self.s = requests.Session()
         self.s.headers.update({"User-Agent": UA, "Accept-Language": "ja,en;q=0.8"})
+        self.last = ""
 
     def get(self, path):
         time.sleep(WAIT)
         r = self.s.get(BASE + path, timeout=30)
         r.raise_for_status()
+        if not r.encoding or r.encoding.lower() in ("iso-8859-1", "ascii"):
+            r.encoding = r.apparent_encoding or "utf-8"
+        self.last = r.text
         return r.text
 
     def select_coupon(self, store_id, coupon_id):
@@ -60,8 +64,18 @@ class HPB:
         return self.get(f"/CSP/bt/reserve/schedule?storeId={store_id}&stylistId={stylist_id}")
 
 
+def debug(label, html):
+    """取得できない時の原因調査用：ページの概要をログに出す"""
+    t = re.search(r"<title>(.*?)</title>", html, re.S)
+    print(f"   [診断] {label}: {len(html)}文字 / title={t.group(1).strip() if t else '-'} / "
+          f"stylistId出現={html.count('stylistId')} / couponId出現={html.count('couponId')} / ◎リンク={len(RE_SLOT.findall(html))}")
+    i = html.find("stylistId")
+    if i >= 0:
+        print("   [診断] stylistId周辺:", re.sub(r"\s+", " ", html[max(0, i - 200):i + 200]))
+
+
 def duration_min(html):
-    m = RE_DUR.search(html)
+    m = RE_DUR.search(RE_TAG.sub("", html))
     if not m or not (m.group(1) or m.group(2)):
         return None
     return int(m.group(1) or 0) * 60 + int(m.group(2) or 0)
@@ -70,7 +84,9 @@ def duration_min(html):
 def stylists(html):
     out = {}
     for sid, name in RE_STYLIST.findall(html):
-        out[sid] = re.sub(r"\s+", " ", RE_TAG.sub("", name)).strip()
+        name = re.sub(r"\s+", " ", RE_TAG.sub("", name)).strip()
+        if name and sid not in out:
+            out[sid] = name
     return out
 
 
@@ -86,6 +102,7 @@ def pick_probe_coupon(hpb, store):
         if d and (best is None or d < best[1]):
             best = (cid, d, html)
     if not best:
+        debug("クーポン一覧", hpb.last)
         raise RuntimeError(f"{store['name']}: 計測用クーポンが見つかりません")
     # 最後に選んだクーポンをもう一度選び直してセッションを合わせる
     html = hpb.select_coupon(store["hpb_store_id"], best[0])
@@ -126,8 +143,14 @@ def build(cfg, list_only=False):
 
     for store in cfg["stores"]:
         sid = store["hpb_store_id"]
-        coupon, probe, html = pick_probe_coupon(hpb, store)
+        try:
+            coupon, probe, html = pick_probe_coupon(hpb, store)
+        except Exception as e:
+            print(f"[{store['name']}] スキップ: {e}")
+            continue
         found = stylists(html)
+        if not found:
+            debug("クーポン選択後", html)
         print(f"[{store['name']}] 計測用クーポン {coupon}（{probe}分） スタッフ {len(found)}名")
         if list_only:
             for t, n in found.items():
@@ -164,6 +187,8 @@ def main():
     data = build(cfg, list_only=a.list)
     if a.list:
         return
+    if not any(s["staff"] for s in data["stores"]):
+        raise RuntimeError("1人分も取得できなかったため、前回のデータを残します")
     target = Path(a.out) / "availability.json"
     tmp = target.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
