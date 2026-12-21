@@ -1,0 +1,23 @@
+# 12時間ごと（日本時間 6:00 / 18:00 ごろ）にホットペッパーから空き状況を取得して更新
+name: 空き状況を更新
+on:
+  schedule:
+    - cron: "0 21,9 * * *"   # UTC表記（= JST 6:00 / 18:00）
+  workflow_dispatch: {}       # GitHubの画面から手動実行も可能
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: python updater/hpb_fetch.py --out .
+      - name: 変更があればコミット
+        run: |
+          git config user.name "akijoukyou-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add availability.json
+          git diff --cached --quiet || (git commit -m "空き状況を更新 $(TZ=Asia/Tokyo date '+%m/%d %H:%M')" && git push)
