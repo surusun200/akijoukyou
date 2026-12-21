@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>空き状況 | eimee 布施・Louwe 堺東</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --bg:#f6f3ee; --card:#ffffff; --ink:#2b2622; --sub:#8a8178; --line:#e7e1d8;
+    --accent:#3d5a4c; --accent-soft:#e3ebe6;
+    --ok:#3d7a5c; --few:#c98a2e; --ng:#c4bcb2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+       background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;padding-bottom:110px;-webkit-text-size-adjust:100%}
+  header{padding:22px 18px 8px}
+  header h1{font-size:20px;letter-spacing:.06em;font-weight:700}
+  header p{font-size:12px;color:var(--sub);margin-top:2px}
+  .updated{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);margin-top:8px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+  .dot.stale{background:var(--few)}
+  section{padding:10px 18px}
+  .label{font-size:12px;color:var(--sub);margin-bottom:6px;font-weight:600;letter-spacing:.04em}
+  .tabs{display:flex;background:#ebe5dc;border-radius:12px;padding:4px}
+  .tabs button{flex:1;border:0;background:transparent;padding:10px 4px;border-radius:9px;font:inherit;font-weight:600;color:var(--sub)}
+  .tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;color:var(--ink);white-space:nowrap}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chip small{opacity:.75;font-size:11px;margin-left:4px}
+  .legend{display:flex;gap:14px;font-size:12px;color:var(--sub);padding:2px 18px 8px;flex-wrap:wrap}
+  .legend b{font-weight:700;margin-right:3px}
+  .table{margin:0 12px;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .row{display:grid;grid-template-columns:78px repeat(3,1fr);align-items:center;border-top:1px solid var(--line);min-height:48px}
+  .row:first-child{border-top:0}
+  .row.head{background:#faf8f4;min-height:38px;font-size:12px;color:var(--sub);font-weight:600;text-align:center}
+  .row.head span small{display:block;font-weight:400;font-size:10px}
+  .date{padding-left:14px;font-size:14px;font-weight:600}
+  .date small{font-size:11px;font-weight:400;color:var(--sub);margin-left:2px}
+  .date.sat small{color:#3b6fb6}.date.sun small{color:#c0453a}
+  .cell{text-align:center;font-size:19px;font-weight:700}
+  .cell.ok{color:var(--ok)} .cell.few{color:var(--few)} .cell.ng{color:var(--ng);font-weight:400}
+  .cell.off{font-size:12px;color:var(--ng);font-weight:400}
+  .row.closed{background:#fbfaf8}
+  .note{font-size:12px;color:var(--sub);padding:14px 18px;line-height:1.7}
+  .empty{padding:30px 18px;text-align:center;color:var(--sub);font-size:14px}
+  .cta{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,rgba(246,243,238,0))}
+  .cta a{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:14px;font-size:16px;letter-spacing:.04em}
+  .cta a small{display:block;font-weight:400;font-size:11px;opacity:.85;letter-spacing:0}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">空き状況</h1>
+  <p id="lead">スタッフ別・メニュー時間別のおおよその空き状況です</p>
+  <div class="updated"><span class="dot" id="dot"></span><span id="updated">読み込み中…</span></div>
+</header>
+
+<section id="storeSec">
+  <div class="label">店舗</div>
+  <div class="tabs" id="stores"></div>
+</section>
+<section id="staffSec">
+  <div class="label">スタッフ</div>
+  <div class="chips" id="staff"></div>
+</section>
+<section>
+  <div class="label">メニュー（所要時間）</div>
+  <div class="chips" id="menus"></div>
+</section>
+
+<div class="legend">
+  <span><b style="color:var(--ok)">○</b>空きあり</span>
+  <span><b style="color:var(--few)">△</b>残りわずか</span>
+  <span><b style="color:var(--ng)">×</b>空きなし</span>
+  <span>休＝お休み</span>
+</div>
+<div class="table" id="table"><div class="empty">読み込み中…</div></div>
+
+<p class="note">
+  ※ ホットペッパービューティーの予約状況を約12時間ごとに自動で反映しています（最大で半日ほどの時差があります）。<br>
+  ※ 表示はおおよその目安です。ご予約の確定はホットペッパービューティーの予約画面でご確認ください。<br>
+  <span id="anyNote">※ 「指名なし」はどのスタッフでも良い場合の空き状況です。</span>
+</p>
+
+<div class="cta"><a id="book" href="#" target="_blank" rel="noopener">予約画面へ進む<small id="bookSub">ホットペッパービューティーが開きます</small></a></div>
+
+<script>
+// ===== 設定 =====
+// availability.json の置き場所（同じフォルダに置く場合はこのまま）
+const DATA_URL = "availability.json";
+const REFRESH_MIN = 5;          // ページを開いたまま何分ごとに読み直すか
+const STALE_MIN = 13*60;           // これ以上更新が止まっていたら注意表示
+// 時間帯の区切り（開始時刻で判定）
+const BANDS = [
+  {key:"am",  name:"午前", sub:"〜12時", from:0,    to:12*60},
+  {key:"pm",  name:"午後", sub:"12〜16時", from:12*60, to:16*60},
+  {key:"eve", name:"夕方", sub:"16時〜", from:16*60, to:24*60},
+];
+// 開始できる枠が何個以上なら○か
+const OK_MIN = 2;
+
+// ===== ここから下は通常さわらなくてOK =====
+let DATA=null, st={store:0, staff:"any", menu:0};
+// スタッフ専用URL：…/index.html#スタッフID（?staff=スタッフID でも可）
+function lockedId(){ const h=decodeURIComponent(location.hash.slice(1)); const q=new URLSearchParams(location.search).get("staff"); return h||q||""; }
+try{ const s=JSON.parse(localStorage.getItem("aki_state")||"null"); if(s) st=Object.assign(st,s);}catch(e){}
+const $=id=>document.getElementById(id);
+const toMin=t=>{const [h,m]=t.split(":").map(Number);return h*60+m};
+const WD=["日","月","火","水","木","金","土"];
+
+function save(){ try{localStorage.setItem("aki_state",JSON.stringify(st))}catch(e){} }
+
+async function load(){
+  try{
+    const r=await fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"});
+    if(!r.ok) throw new Error(r.status);
+    DATA=await r.json();
+    render();
+  }catch(e){
+    if(!DATA){ $("table").innerHTML=""; const d=document.createElement("div"); d.className="empty";
+      d.textContent="空き状況を読み込めませんでした。時間をおいて再度お試しください。"; $("table").appendChild(d); }
+  }
+}
+
+function chip(text, sub, on, onclick){
+  const b=document.createElement("button"); b.className="chip"+(on?" on":"");
+  b.textContent=text; if(sub){const s=document.createElement("small"); s.textContent=sub; b.appendChild(s);}
+  b.onclick=onclick; return b;
+}
+
+// 1人分・1日分：開始可能な時刻（30分刻み）のリスト
+function starts(day, minutes, step){
+  if(!day || day.off) return null;
+  const out=[];
+  for(const [a,b] of (day.free||[])){
+    const s=toMin(a), e=toMin(b);
+    for(let t=Math.ceil(s/step)*step; t+minutes<=e; t+=step) out.push(t);
+  }
+  return out;
+}
+
+function render(){
+  const stores=DATA.stores||[];
+  // 専用URLならその人に固定
+  let lock=null; const lid=lockedId();
+  if(lid) stores.forEach((s,i)=>{const p=s.staff.find(x=>x.id===lid); if(p){lock=p; st.store=i; st.staff=p.id;}});
+  $("storeSec").hidden=$("staffSec").hidden=$("anyNote").hidden=!!lock;
+  if(st.store>=stores.length) st.store=0;
+  const store=stores[st.store];
+  const menus=DATA.menus||[];
+  if(st.menu>=menus.length) st.menu=0;
+  const step=DATA.slot_minutes||30;
+
+  if(lock){ $("title").textContent=lock.name+" の空き状況"; $("lead").textContent=store.name+(lock.role?"・"+lock.role:"")+"／メニュー時間別のおおよその空き状況です"; document.title=lock.name+" 空き状況 | "+store.name; }
+  else { $("title").textContent="空き状況"; $("lead").textContent="スタッフ別・メニュー時間別のおおよその空き状況です"; }
+
+  // 更新時刻
+  const upd=new Date(DATA.updated_at); const ago=Math.round((Date.now()-upd)/60000);
+  $("updated").textContent = "最終更新 "+upd.toLocaleString("ja-JP",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})
+    +(ago>=0?`（${ago<1?"たった今":ago<60?ago+"分前":Math.floor(ago/60)+"時間前"}）`:"");
+  $("dot").className="dot"+(ago>STALE_MIN?" stale":"");
+  if(DATA.source==="サンプル") $("updated").textContent+="　※サンプルデータ表示中";
+
+  // 店舗タブ
+  const tabs=$("stores"); tabs.innerHTML="";
+  stores.forEach((s,i)=>{const b=document.createElement("button"); b.textContent=s.name; if(i===st.store)b.className="on";
+    b.onclick=()=>{st.store=i; st.staff="any"; save(); render();}; tabs.appendChild(b);});
+
+  // スタッフ
+  const staffEl=$("staff"); staffEl.innerHTML="";
+  if(st.staff!=="any" && !store.staff.some(p=>p.id===st.staff)) st.staff="any";
+  staffEl.appendChild(chip("指名なし","",st.staff==="any",()=>{st.staff="any";save();render();}));
+  store.staff.forEach(p=>staffEl.appendChild(chip(p.name,p.role||"",st.staff===p.id,()=>{st.staff=p.id;save();render();})));
+
+  // メニュー
+  const menuEl=$("menus"); menuEl.innerHTML="";
+  menus.forEach((m,i)=>menuEl.appendChild(chip(m.label, m.minutes>=60?(m.minutes/60)+"時間":m.minutes+"分", i===st.menu, ()=>{st.menu=i;save();render();})));
+  const minutes=(menus[st.menu]||{minutes:60}).minutes;
+
+  // 表
+  const people = st.staff==="any" ? store.staff : store.staff.filter(p=>p.id===st.staff);
+  const dates = DATA.dates||[];
+  const tbl=$("table"); tbl.innerHTML="";
+  const head=document.createElement("div"); head.className="row head";
+  head.innerHTML="<span>日付</span>"+BANDS.map(b=>`<span>${b.name}<small>${b.sub}</small></span>`).join("");
+  tbl.appendChild(head);
+
+  for(const ds of dates){
+    const d=new Date(ds+"T00:00:00+09:00"); const wd=d.getDay();
+    const row=document.createElement("div"); row.className="row";
+    const dc=document.createElement("div"); dc.className="date"+(wd===6?" sat":wd===0?" sun":"");
+    dc.textContent=`${d.getMonth()+1}/${d.getDate()}`; const sm=document.createElement("small"); sm.textContent="("+WD[wd]+")"; dc.appendChild(sm);
+    row.appendChild(dc);
+
+    const closed=(store.closed_dates||[]).includes(ds);
+    // 各スタッフの開始可能時刻を集める（指名なし＝誰か1人でも入れればOK）
+    const set=new Set(); let anyWorking=false;
+    if(!closed) for(const p of people){
+      const s=starts((p.days||{})[ds], minutes, step);
+      if(s){ anyWorking=true; s.forEach(t=>set.add(t)); }
+    }
+    if(closed || !anyWorking){
+      row.classList.add("closed");
+      BANDS.forEach(()=>{const c=document.createElement("div"); c.className="cell off"; c.textContent=closed?"定休":"休"; row.appendChild(c);});
+    }else{
+      for(const b of BANDS){
+        const n=[...set].filter(t=>t>=b.from && t<b.to).length;
+        const c=document.createElement("div");
+        if(n>=OK_MIN){c.className="cell ok";c.textContent="○";}
+        else if(n>0){c.className="cell few";c.textContent="△";}
+        else {c.className="cell ng";c.textContent="×";}
+        row.appendChild(c);
+      }
+    }
+    tbl.appendChild(row);
+  }
+
+  // 予約ボタン
+  const person=store.staff.find(p=>p.id===st.staff);
+  const url=(person&&person.booking_url)||store.booking_url||"#";
+  $("book").href = /^https:\/\//.test(url)?url:"#";
+  $("bookSub").textContent = (person? person.name+"さんを指名して" : store.name+"の") + "予約画面が開きます";
+}
+
+window.addEventListener("hashchange",()=>DATA&&render());
+load();
+setInterval(load, REFRESH_MIN*60*1000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) load(); });
+</script>
+</body>
+</html>
