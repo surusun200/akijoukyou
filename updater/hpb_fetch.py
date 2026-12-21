@@ -93,6 +93,7 @@ def stylists(html):
 def pick_probe_coupon(hpb, store):
     """設定がなければ、先頭8件のクーポンから施術時間が一番短いものを自動で選ぶ"""
     if store.get("probe_coupon_id"):
+        hpb.get(f"/CSP/bt/reserve/?storeId={store['hpb_store_id']}")  # 先に予約トップを開く（直接だと予約エラーになる）
         html = hpb.select_coupon(store["hpb_store_id"], store["probe_coupon_id"])
         return store["probe_coupon_id"], duration_min(html) or 60, html
     best = None
