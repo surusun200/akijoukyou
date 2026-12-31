@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31T06:27:41+09:00",
+ "updated_at": "2026-12-31T18:40:29+09:00",
  "source": "HOT PEPPER Beauty",
  "slot_minutes": 30,
  "dates": [
@@ -286,12 +286,7 @@
      "days": {
       "2026-12-31": {
        "off": false,
-       "free": [
-        [
-         "10:00",
-         "11:30"
-        ]
-       ]
+       "free": []
       },
       "2027-01-01": {
        "off": false,
