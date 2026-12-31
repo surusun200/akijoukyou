@@ -1,9 +1,8 @@
 {
- "updated_at": "2026-12-31T18:40:29+09:00",
+ "updated_at": "2027-01-01T06:26:19+09:00",
  "source": "HOT PEPPER Beauty",
  "slot_minutes": 30,
  "dates": [
-  "2026-12-31",
   "2027-01-01",
   "2027-01-02",
   "2027-01-03",
@@ -16,7 +15,8 @@
   "2027-01-10",
   "2027-01-11",
   "2027-01-12",
-  "2027-01-13"
+  "2027-01-13",
+  "2027-01-14"
  ],
  "menus": [
   {
@@ -54,10 +54,6 @@
      "role": "",
      "booking_url": "https://beauty.hotpepper.jp/slnH000516728/stylist/T001005415/",
      "days": {
-      "2026-12-31": {
-       "off": false,
-       "free": []
-      },
       "2027-01-01": {
        "off": false,
        "free": []
@@ -166,6 +162,10 @@
          "19:00"
         ]
        ]
+      },
+      "2027-01-14": {
+       "off": false,
+       "free": []
       }
      }
     },
@@ -176,10 +176,6 @@
      "role": "",
      "booking_url": "https://beauty.hotpepper.jp/slnH000516728/stylist/T001120159/",
      "days": {
-      "2026-12-31": {
-       "off": false,
-       "free": []
-      },
       "2027-01-01": {
        "off": false,
        "free": []
@@ -274,6 +270,10 @@
          "21:00"
         ]
        ]
+      },
+      "2027-01-14": {
+       "off": false,
+       "free": []
       }
      }
     },
@@ -284,10 +284,6 @@
      "role": "",
      "booking_url": "https://beauty.hotpepper.jp/slnH000516728/stylist/T000765729/",
      "days": {
-      "2026-12-31": {
-       "off": false,
-       "free": []
-      },
       "2027-01-01": {
        "off": false,
        "free": []
@@ -331,6 +327,10 @@
        "free": [
         [
          "12:00",
+         "17:30"
+        ],
+        [
+         "19:00",
          "21:00"
         ]
        ]
@@ -374,7 +374,7 @@
        "off": false,
        "free": [
         [
-         "09:00",
+         "10:00",
          "15:00"
         ]
        ]
@@ -382,6 +382,23 @@
       "2027-01-13": {
        "off": false,
        "free": []
+      },
+      "2027-01-14": {
+       "off": false,
+       "free": [
+        [
+         "09:00",
+         "10:00"
+        ],
+        [
+         "12:00",
+         "13:00"
+        ],
+        [
+         "17:00",
+         "21:00"
+        ]
+       ]
       }
      }
     },
@@ -392,10 +409,6 @@
      "role": "",
      "booking_url": "https://beauty.hotpepper.jp/slnH000516728/stylist/T000673305/",
      "days": {
-      "2026-12-31": {
-       "off": false,
-       "free": []
-      },
       "2027-01-01": {
        "off": false,
        "free": []
@@ -499,6 +512,10 @@
       "2027-01-13": {
        "off": false,
        "free": []
+      },
+      "2027-01-14": {
+       "off": false,
+       "free": []
       }
      }
     }
@@ -517,10 +534,6 @@
      "role": "",
      "booking_url": "https://beauty.hotpepper.jp/slnH000632976/stylist/T000835271/",
      "days": {
-      "2026-12-31": {
-       "off": false,
-       "free": []
-      },
       "2027-01-01": {
        "off": false,
        "free": []
@@ -572,6 +585,10 @@
       "2027-01-13": {
        "off": false,
        "free": []
+      },
+      "2027-01-14": {
+       "off": false,
+       "free": []
       }
      }
     },
@@ -582,10 +599,6 @@
      "role": "",
      "booking_url": "https://beauty.hotpepper.jp/slnH000632976/stylist/T001125441/",
      "days": {
-      "2026-12-31": {
-       "off": false,
-       "free": []
-      },
       "2027-01-01": {
        "off": false,
        "free": []
@@ -689,6 +702,10 @@
          "19:00"
         ]
        ]
+      },
+      "2027-01-14": {
+       "off": false,
+       "free": []
       }
      }
     },
@@ -699,10 +716,6 @@
      "role": "",
      "booking_url": "https://beauty.hotpepper.jp/slnH000632976/stylist/T000963460/",
      "days": {
-      "2026-12-31": {
-       "off": false,
-       "free": []
-      },
       "2027-01-01": {
        "off": false,
        "free": []
@@ -774,6 +787,15 @@
       "2027-01-13": {
        "off": false,
        "free": []
+      },
+      "2027-01-14": {
+       "off": false,
+       "free": [
+        [
+         "09:00",
+         "19:00"
+        ]
+       ]
       }
      }
     },
@@ -784,10 +806,6 @@
      "role": "",
      "booking_url": "https://beauty.hotpepper.jp/slnH000632976/stylist/T000837853/",
      "days": {
-      "2026-12-31": {
-       "off": false,
-       "free": []
-      },
       "2027-01-01": {
        "off": false,
        "free": []
@@ -879,6 +897,19 @@
       "2027-01-13": {
        "off": false,
        "free": []
+      },
+      "2027-01-14": {
+       "off": false,
+       "free": [
+        [
+         "09:00",
+         "13:00"
+        ],
+        [
+         "15:00",
+         "19:00"
+        ]
+       ]
       }
      }
     }
